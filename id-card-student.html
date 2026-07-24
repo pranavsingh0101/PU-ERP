@@ -1,0 +1,37 @@
+<div class="page-header">
+  <div>
+    <h2>Student ID Card</h2>
+    <div class="subtitle">Virtual identity card</div>
+  </div>
+  <div>
+    <button class="btn btn-primary" ng-click="vm.printCard()" ng-if="vm.student">Print / Save</button>
+    <a href="#!/id-cards" class="btn btn-outline">Back</a>
+  </div>
+</div>
+
+<div class="id-card" ng-if="vm.student">
+  <div class="id-card-header">
+    <h3>{{vm.settings.collegeName}}</h3>
+    <p>STUDENT IDENTITY CARD</p>
+  </div>
+  <div class="id-card-body">
+    <img class="id-card-photo" ng-src="{{vm.student.photo || 'assets/default-avatar.svg'}}" onerror="this.onerror=null;this.src='assets/default-avatar.svg';">
+    <div class="id-card-name">{{vm.student.name}}</div>
+    <div class="id-card-role">{{vm.courseName(vm.student.course)}} &middot; Sem {{vm.student.semester}}</div>
+    <div class="id-card-details">
+      <div><span>Enrollment No</span><span>{{vm.student.enrollmentNo}}</span></div>
+      <div><span>Student ID</span><span>{{vm.student.studentId}}</span></div>
+      <div><span>Roll No</span><span>{{vm.student.rollNo}}</span></div>
+      <div><span>Department</span><span>{{vm.deptName(vm.student.department)}}</span></div>
+      <div><span>Blood Group</span><span>{{vm.student.bloodGroup}}</span></div>
+      <div><span>DOB</span><span>{{vm.student.dob | date:'mediumDate'}}</span></div>
+      <div><span>Phone</span><span>{{vm.student.phone}}</span></div>
+    </div>
+    <div class="id-card-qr">
+      <qr-code data="vm.qrData" size="4"></qr-code>
+    </div>
+  </div>
+  <div class="id-card-footer">Valid for current academic year &middot; If found, please return to college office</div>
+</div>
+
+<div class="empty-state" ng-if="!vm.student">Student not found.</div>

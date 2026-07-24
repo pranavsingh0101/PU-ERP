@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="erpApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart College ERP Portal</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body ng-controller="MainController as main" ng-class="{'dark-mode': main.darkMode}">
+
+<div class="app-shell" ng-if="main.isLoggedIn()">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" ng-class="{'collapsed': main.sidebarCollapsed}">
+    <div class="sidebar-brand">
+      <span class="brand-icon">&#127891;</span>
+      <span class="brand-text" ng-if="!main.sidebarCollapsed">Smart ERP</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#!/dashboard" class="nav-item" ng-class="{active: main.isActive('/dashboard')}">
+        <span class="icon">&#128200;</span><span class="label" ng-if="!main.sidebarCollapsed">Dashboard</span>
+      </a>
+      <a href="#!/students" class="nav-item" ng-if="main.hasAccess(['admin','faculty'])" ng-class="{active: main.isActive('/students')}">
+        <span class="icon">&#128101;</span><span class="label" ng-if="!main.sidebarCollapsed">Students</span>
+      </a>
+      <a href="#!/faculty" class="nav-item" ng-if="main.hasAccess(['admin'])" ng-class="{active: main.isActive('/faculty')}">
+        <span class="icon">&#128100;</span><span class="label" ng-if="!main.sidebarCollapsed">Faculty</span>
+      </a>
+      <a href="#!/departments" class="nav-item" ng-if="main.hasAccess(['admin'])" ng-class="{active: main.isActive('/departments')}">
+        <span class="icon">&#127970;</span><span class="label" ng-if="!main.sidebarCollapsed">Departments</span>
+      </a>
+      <a href="#!/courses" class="nav-item" ng-if="main.hasAccess(['admin'])" ng-class="{active: main.isActive('/courses')}">
+        <span class="icon">&#128218;</span><span class="label" ng-if="!main.sidebarCollapsed">Courses</span>
+      </a>
+      <a href="#!/subjects" class="nav-item" ng-if="main.hasAccess(['admin','faculty'])" ng-class="{active: main.isActive('/subjects')}">
+        <span class="icon">&#128213;</span><span class="label" ng-if="!main.sidebarCollapsed">Subjects</span>
+      </a>
+      <a href="#!/attendance" class="nav-item" ng-class="{active: main.isActive('/attendance')}">
+        <span class="icon">&#9989;</span><span class="label" ng-if="!main.sidebarCollapsed">Attendance</span>
+      </a>
+      <a href="#!/marks" class="nav-item" ng-class="{active: main.isActive('/marks')}">
+        <span class="icon">&#128221;</span><span class="label" ng-if="!main.sidebarCollapsed">Marks</span>
+      </a>
+      <a href="#!/assignments" class="nav-item" ng-class="{active: main.isActive('/assignments')}">
+        <span class="icon">&#128203;</span><span class="label" ng-if="!main.sidebarCollapsed">Assignments</span>
+      </a>
+      <a href="#!/notices" class="nav-item" ng-class="{active: main.isActive('/notices')}">
+        <span class="icon">&#128276;</span><span class="label" ng-if="!main.sidebarCollapsed">Notice Board</span>
+      </a>
+      <a href="#!/timetable" class="nav-item" ng-class="{active: main.isActive('/timetable')}">
+        <span class="icon">&#128197;</span><span class="label" ng-if="!main.sidebarCollapsed">Timetable</span>
+      </a>
+      <a href="#!/id-cards" class="nav-item" ng-class="{active: main.isActive('/id-cards')}">
+        <span class="icon">&#128179;</span><span class="label" ng-if="!main.sidebarCollapsed">ID Cards</span>
+      </a>
+      <a href="#!/reports" class="nav-item" ng-if="main.hasAccess(['admin','faculty'])" ng-class="{active: main.isActive('/reports')}">
+        <span class="icon">&#128202;</span><span class="label" ng-if="!main.sidebarCollapsed">Reports</span>
+      </a>
+      <a href="#!/settings" class="nav-item" ng-class="{active: main.isActive('/settings')}">
+        <span class="icon">&#9881;</span><span class="label" ng-if="!main.sidebarCollapsed">Settings</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <!-- NAVBAR -->
+    <header class="topbar">
+      <button class="icon-btn" ng-click="main.toggleSidebar()" title="Toggle Menu">&#9776;</button>
+      <div class="search-box">
+        <input type="text" placeholder="Global search..." ng-model="main.globalSearch" ng-change="main.doGlobalSearch()">
+        <div class="search-results" ng-if="main.globalResults.length">
+          <a href="#!/{{r.type}}/view/{{r.id}}" class="search-result-item" ng-repeat="r in main.globalResults" ng-click="main.clearSearch()">
+            <strong>{{r.name}}</strong> <span class="muted">({{r.type}})</span>
+          </a>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" ng-click="main.toggleDarkMode()" title="Toggle Dark Mode">
+          <span ng-if="!main.darkMode">&#127769;</span><span ng-if="main.darkMode">&#9728;</span>
+        </button>
+        <div class="notif-wrap">
+          <button class="icon-btn" ng-click="main.toggleNotifications()">&#128276;
+            <span class="badge" ng-if="main.unreadNotices() > 0">{{main.unreadNotices()}}</span>
+          </button>
+          <div class="notif-panel" ng-if="main.showNotifications">
+            <h4>Notifications</h4>
+            <div class="notif-item" ng-repeat="n in main.recentNotices()">
+              <strong>{{n.title}}</strong>
+              <p>{{n.message}}</p>
+              <small>{{n.date}}</small>
+            </div>
+            <div ng-if="main.recentNotices().length === 0" class="muted">No notifications</div>
+          </div>
+        </div>
+        <div class="user-chip" ng-click="main.goProfile()">
+          <img ng-src="{{main.currentUser().photo || 'assets/default-avatar.svg'}}" class="avatar-sm" onerror="this.onerror=null;this.src='assets/default-avatar.svg';">
+          <span>{{main.currentUser().name}}</span>
+        </div>
+        <button class="btn btn-outline" ng-click="main.logout()">Logout</button>
+      </div>
+    </header>
+
+    <div class="page-container">
+      <div ng-view></div>
+    </div>
+  </div>
+</div>
+
+<div ng-if="!main.isLoggedIn()">
+  <div ng-view></div>
+</div>
+
+<!-- AngularJS Core (1.x) -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular-route.min.js"></script>
+
+<!-- App -->
+<script src="js/app.js"></script>
+
+<!-- Services -->
+<script src="js/services/dataService.js"></script>
+<script src="js/services/authService.js"></script>
+<script src="js/services/qrService.js"></script>
+
+<!-- Directives -->
+<script src="js/directives/qrcode.js"></script>
+
+<!-- Controllers -->
+<script src="js/controllers/mainController.js"></script>
+<script src="js/controllers/loginController.js"></script>
+<script src="js/controllers/dashboardController.js"></script>
+<script src="js/controllers/studentController.js"></script>
+<script src="js/controllers/facultyController.js"></script>
+<script src="js/controllers/departmentController.js"></script>
+<script src="js/controllers/courseController.js"></script>
+<script src="js/controllers/subjectController.js"></script>
+<script src="js/controllers/attendanceController.js"></script>
+<script src="js/controllers/marksController.js"></script>
+<script src="js/controllers/assignmentController.js"></script>
+<script src="js/controllers/noticeController.js"></script>
+<script src="js/controllers/timetableController.js"></script>
+<script src="js/controllers/profileController.js"></script>
+<script src="js/controllers/idCardController.js"></script>
+<script src="js/controllers/reportController.js"></script>
+<script src="js/controllers/settingsController.js"></script>
+
+</body>
+</html>

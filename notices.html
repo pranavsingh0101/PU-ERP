@@ -1,0 +1,74 @@
+<div class="page-header">
+  <div>
+    <h2>Notice Board</h2>
+    <div class="subtitle">Latest announcements and updates</div>
+  </div>
+  <button class="btn btn-primary" ng-if="vm.canManage" ng-click="vm.openAdd()">+ Post Notice</button>
+</div>
+
+<div class="toolbar card">
+  <input type="text" class="grow" placeholder="Search notices..." ng-model="vm.search">
+  <select ng-model="vm.filterCategory">
+    <option value="">All Categories</option>
+    <option ng-repeat="c in vm.categories" value="{{c}}">{{c}}</option>
+  </select>
+</div>
+
+<div class="notice-card" ng-repeat="n in vm.filtered()">
+  <h4>{{n.title}}</h4>
+  <p>{{n.message}}</p>
+  <div class="notice-meta">
+    <span class="chip chip-purple">{{n.category}}</span>
+    <span>{{n.date | date:'mediumDate'}}</span>
+    <span>By: {{n.postedBy}}</span>
+  </div>
+  <div style="margin-top:10px;" ng-if="vm.canManage">
+    <button class="btn btn-sm btn-secondary" ng-click="vm.openEdit(n)">Edit</button>
+    <button class="btn btn-sm btn-danger" ng-click="vm.confirmDelete(n)">Delete</button>
+  </div>
+</div>
+<div class="empty-state" ng-if="vm.filtered().length === 0">
+  <div class="icon">&#128276;</div>No notices found.
+</div>
+
+<div class="modal-overlay" ng-if="vm.showForm">
+  <div class="modal-box">
+    <h3>{{vm.isEdit ? 'Edit Notice' : 'Post Notice'}}</h3>
+    <form name="noticeForm" novalidate ng-submit="vm.save(noticeForm)">
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Title *</label>
+        <input type="text" name="title" ng-model="vm.form.title" required>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Message *</label>
+        <textarea name="message" rows="4" ng-model="vm.form.message" required></textarea>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Category *</label>
+        <select name="category" ng-model="vm.form.category" required>
+          <option ng-repeat="c in vm.categories" value="{{c}}">{{c}}</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Date *</label>
+        <input type="date" name="date" ng-model="vm.form.date" required>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" ng-click="vm.closeForm()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Publish</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" ng-if="vm.deleteTarget">
+  <div class="modal-box">
+    <h3>Confirm Deletion</h3>
+    <p>Delete notice <strong>{{vm.deleteTarget.title}}</strong>?</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" ng-click="vm.cancelDelete()">Cancel</button>
+      <button class="btn btn-danger" ng-click="vm.doDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+<div class="toast" ng-class="vm.toast.type" ng-if="vm.toast">{{vm.toast.msg}}</div>

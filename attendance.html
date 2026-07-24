@@ -1,0 +1,74 @@
+<div class="page-header">
+  <div>
+    <h2>Attendance Management</h2>
+    <div class="subtitle">Mark and track student attendance</div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:20px;">
+  <h3>Mark Attendance</h3>
+  <div class="toolbar" style="margin-top:14px;">
+    <select ng-model="vm.markForm.subjectId" ng-change="vm.buildRoster()">
+      <option ng-repeat="s in vm.subjects" value="{{s.id}}">{{s.name}} ({{s.code}})</option>
+    </select>
+    <input type="date" ng-model="vm.markForm.date" ng-change="vm.buildRoster()">
+    <button class="btn btn-primary" ng-click="vm.saveAttendance()">Save Attendance</button>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Roll No</th><th>Student Name</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr ng-repeat="r in vm.roster">
+          <td>{{r.rollNo}}</td>
+          <td>{{r.name}}</td>
+          <td>
+            <select ng-model="r.status">
+              <option ng-repeat="st in vm.statuses" value="{{st}}">{{st}}</option>
+            </select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty-state" ng-if="vm.roster.length === 0">No students enrolled in this subject's course.</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Attendance Records</h3>
+  <div class="toolbar" style="margin-top:14px;">
+    <select ng-model="vm.filters.subjectId">
+      <option value="">All Subjects</option>
+      <option ng-repeat="s in vm.subjects" value="{{s.id}}">{{s.name}}</option>
+    </select>
+    <select ng-model="vm.filters.studentId">
+      <option value="">All Students</option>
+      <option ng-repeat="s in vm.students" value="{{s.id}}">{{s.name}}</option>
+    </select>
+    <input type="date" ng-model="vm.filters.date">
+    <select ng-model="vm.filters.status">
+      <option value="">All Status</option>
+      <option ng-repeat="st in vm.statuses" value="{{st}}">{{st}}</option>
+    </select>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Date</th><th>Student</th><th>Subject</th><th>Status</th><th>Overall %</th></tr></thead>
+      <tbody>
+        <tr ng-repeat="r in vm.filteredRecords()">
+          <td>{{r.date | date:'mediumDate'}}</td>
+          <td>{{vm.studentName(r.studentId)}}</td>
+          <td>{{vm.subjectName(r.subjectId)}}</td>
+          <td>
+            <span class="chip" ng-class="{'chip-success': r.status === 'Present', 'chip-danger': r.status === 'Absent', 'chip-warning': r.status === 'Late'}">{{r.status}}</span>
+          </td>
+          <td>{{vm.attendancePercent(r.studentId)}}%</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty-state" ng-if="vm.filteredRecords().length === 0">No attendance records found.</div>
+  </div>
+</div>
+
+<div class="toast" ng-class="vm.toast.type" ng-if="vm.toast">{{vm.toast.msg}}</div>

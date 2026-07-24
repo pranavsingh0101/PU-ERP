@@ -1,0 +1,98 @@
+<div class="page-header">
+  <div>
+    <h2>Marks Management</h2>
+    <div class="subtitle">Record and track student examination marks</div>
+  </div>
+  <button class="btn btn-primary" ng-click="vm.openAdd()">+ Add Marks</button>
+</div>
+
+<div class="toolbar card">
+  <select ng-model="vm.filters.studentId">
+    <option value="">All Students</option>
+    <option ng-repeat="s in vm.students" value="{{s.id}}">{{s.name}}</option>
+  </select>
+  <select ng-model="vm.filters.subjectId">
+    <option value="">All Subjects</option>
+    <option ng-repeat="s in vm.subjects" value="{{s.id}}">{{s.name}}</option>
+  </select>
+  <select ng-model="vm.filters.examType">
+    <option value="">All Exam Types</option>
+    <option ng-repeat="e in vm.examTypes" value="{{e}}">{{e}}</option>
+  </select>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Student</th><th>Subject</th><th>Exam Type</th><th>Marks</th><th>Percentage</th><th>Grade</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr ng-repeat="m in vm.filtered()">
+          <td>{{vm.studentName(m.studentId)}}</td>
+          <td>{{vm.subjectName(m.subjectId)}}</td>
+          <td>{{m.examType}}</td>
+          <td>{{m.marksObtained}} / {{m.totalMarks}}</td>
+          <td>{{vm.percentOf(m)}}%</td>
+          <td><span class="chip chip-purple">{{vm.gradeOf(vm.percentOf(m))}}</span></td>
+          <td>
+            <button class="btn btn-sm btn-secondary" ng-click="vm.openEdit(m)">Edit</button>
+            <button class="btn btn-sm btn-danger" ng-click="vm.confirmDelete(m)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty-state" ng-if="vm.filtered().length === 0">No marks records found.</div>
+  </div>
+</div>
+
+<div class="modal-overlay" ng-if="vm.showForm">
+  <div class="modal-box">
+    <h3>{{vm.isEdit ? 'Edit Marks' : 'Add Marks'}}</h3>
+    <form name="marksForm" novalidate ng-submit="vm.save(marksForm)">
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Student *</label>
+        <select name="studentId" ng-model="vm.form.studentId" required>
+          <option value="">Select Student</option>
+          <option ng-repeat="s in vm.students" value="{{s.id}}">{{s.name}}</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Subject *</label>
+        <select name="subjectId" ng-model="vm.form.subjectId" required>
+          <option value="">Select Subject</option>
+          <option ng-repeat="s in vm.subjects" value="{{s.id}}">{{s.name}}</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Exam Type *</label>
+        <select name="examType" ng-model="vm.form.examType" required>
+          <option ng-repeat="e in vm.examTypes" value="{{e}}">{{e}}</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Marks Obtained *</label>
+        <input type="number" name="marksObtained" ng-model="vm.form.marksObtained" required min="0">
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Total Marks *</label>
+        <input type="number" name="totalMarks" ng-model="vm.form.totalMarks" required min="1">
+      </div>
+      <div class="login-error" ng-if="vm.formError">{{vm.formError}}</div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" ng-click="vm.closeForm()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" ng-if="vm.deleteTarget">
+  <div class="modal-box">
+    <h3>Confirm Deletion</h3>
+    <p>Delete this marks record?</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" ng-click="vm.cancelDelete()">Cancel</button>
+      <button class="btn btn-danger" ng-click="vm.doDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+<div class="toast" ng-class="vm.toast.type" ng-if="vm.toast">{{vm.toast.msg}}</div>

@@ -1,0 +1,79 @@
+<div class="page-header">
+  <div>
+    <h2>Assignment Management</h2>
+    <div class="subtitle">Create and track student assignments</div>
+  </div>
+  <button class="btn btn-primary" ng-click="vm.openAdd()">+ Add Assignment</button>
+</div>
+
+<div class="toolbar card">
+  <input type="text" class="grow" placeholder="Search assignments..." ng-model="vm.search">
+  <select ng-model="vm.filterSubject">
+    <option value="">All Subjects</option>
+    <option ng-repeat="s in vm.subjects" value="{{s.id}}">{{s.name}}</option>
+  </select>
+</div>
+
+<div class="notice-card" ng-repeat="a in vm.filtered()">
+  <h4>{{a.title}} <span class="chip" ng-class="vm.isOverdue(a.dueDate) ? 'chip-danger' : 'chip-success'">{{vm.isOverdue(a.dueDate) ? 'Overdue' : 'Active'}}</span></h4>
+  <p>{{a.description}}</p>
+  <div class="notice-meta">
+    <span class="chip chip-purple">{{vm.subjectName(a.subjectId)}}</span>
+    <span>Due: {{a.dueDate | date:'mediumDate'}}</span>
+    <span>Max Marks: {{a.maxMarks}}</span>
+  </div>
+  <div style="margin-top:10px;">
+    <button class="btn btn-sm btn-secondary" ng-click="vm.openEdit(a)">Edit</button>
+    <button class="btn btn-sm btn-danger" ng-click="vm.confirmDelete(a)">Delete</button>
+  </div>
+</div>
+<div class="empty-state" ng-if="vm.filtered().length === 0">
+  <div class="icon">&#128203;</div>No assignments found.
+</div>
+
+<div class="modal-overlay" ng-if="vm.showForm">
+  <div class="modal-box">
+    <h3>{{vm.isEdit ? 'Edit Assignment' : 'Add Assignment'}}</h3>
+    <form name="assignForm" novalidate ng-submit="vm.save(assignForm)">
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Title *</label>
+        <input type="text" name="title" ng-model="vm.form.title" required>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Subject *</label>
+        <select name="subjectId" ng-model="vm.form.subjectId" required>
+          <option value="">Select Subject</option>
+          <option ng-repeat="s in vm.subjects" value="{{s.id}}">{{s.name}}</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Description *</label>
+        <textarea name="description" rows="3" ng-model="vm.form.description" required></textarea>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Due Date *</label>
+        <input type="date" name="dueDate" ng-model="vm.form.dueDate" required>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Max Marks *</label>
+        <input type="number" name="maxMarks" ng-model="vm.form.maxMarks" required min="1">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" ng-click="vm.closeForm()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" ng-if="vm.deleteTarget">
+  <div class="modal-box">
+    <h3>Confirm Deletion</h3>
+    <p>Delete assignment <strong>{{vm.deleteTarget.title}}</strong>?</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" ng-click="vm.cancelDelete()">Cancel</button>
+      <button class="btn btn-danger" ng-click="vm.doDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+<div class="toast" ng-class="vm.toast.type" ng-if="vm.toast">{{vm.toast.msg}}</div>

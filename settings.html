@@ -1,0 +1,86 @@
+<div class="page-header">
+  <div>
+    <h2>Settings</h2>
+    <div class="subtitle">Manage system and account preferences</div>
+  </div>
+</div>
+
+<div class="settings-tabs">
+  <div class="settings-tab" ng-class="{active: vm.tab === 'general'}" ng-click="vm.tab = 'general'" ng-if="vm.isAdmin">College Info</div>
+  <div class="settings-tab" ng-class="{active: vm.tab === 'account'}" ng-click="vm.tab = 'account'">Account</div>
+  <div class="settings-tab" ng-class="{active: vm.tab === 'data'}" ng-click="vm.tab = 'data'" ng-if="vm.isAdmin">Data Management</div>
+</div>
+
+<div class="card" ng-if="vm.tab === 'general' && vm.isAdmin">
+  <h3>College Information</h3>
+  <form name="genForm" novalidate ng-submit="vm.saveGeneral(genForm)">
+    <div class="form-grid" style="margin-top:16px;">
+      <div class="form-group">
+        <label>College Name *</label>
+        <input type="text" name="collegeName" ng-model="vm.general.collegeName" required>
+      </div>
+      <div class="form-group">
+        <label>Academic Year *</label>
+        <input type="text" name="academicYear" ng-model="vm.general.academicYear" required>
+      </div>
+      <div class="form-group">
+        <label>Email *</label>
+        <input type="email" name="email" ng-model="vm.general.email" required>
+      </div>
+      <div class="form-group">
+        <label>Phone *</label>
+        <input type="text" name="phone" ng-model="vm.general.phone" required>
+      </div>
+      <div class="form-group" style="grid-column: 1 / -1;">
+        <label>Address *</label>
+        <textarea name="address" rows="2" ng-model="vm.general.address" required></textarea>
+      </div>
+    </div>
+    <div class="form-actions"><button type="submit" class="btn btn-primary">Save Changes</button></div>
+  </form>
+</div>
+
+<div class="card" ng-if="vm.tab === 'account'">
+  <h3>Account Settings</h3>
+  <p class="muted" style="margin: 10px 0 20px;">Logged in as <strong>{{vm.user.name}}</strong> ({{vm.user.role}})</p>
+  <form name="pwForm" novalidate ng-submit="vm.changePassword(pwForm)">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Current Password *</label>
+        <input type="password" name="currentPassword" ng-model="vm.passwordForm.currentPassword" required>
+      </div>
+      <div class="form-group">
+        <label>New Password *</label>
+        <input type="password" name="newPassword" ng-model="vm.passwordForm.newPassword" required minlength="6">
+      </div>
+      <div class="form-group">
+        <label>Confirm New Password *</label>
+        <input type="password" name="confirmPassword" ng-model="vm.passwordForm.confirmPassword" required>
+      </div>
+    </div>
+    <div class="login-error" ng-if="vm.passwordError">{{vm.passwordError}}</div>
+    <div class="form-actions"><button type="submit" class="btn btn-primary">Change Password</button></div>
+  </form>
+</div>
+
+<div class="card" ng-if="vm.tab === 'data' && vm.isAdmin">
+  <h3>Data Management</h3>
+  <p class="muted" style="margin: 10px 0 20px;">All ERP data is stored locally in your browser's LocalStorage.</p>
+  <div style="display:flex; gap:12px; flex-wrap:wrap;">
+    <button class="btn btn-secondary" ng-click="vm.exportData()">Export All Data (JSON)</button>
+    <button class="btn btn-danger" ng-click="vm.askReset()">Reset All Data to Defaults</button>
+  </div>
+</div>
+
+<div class="modal-overlay" ng-if="vm.confirmReset">
+  <div class="modal-box">
+    <h3>Confirm Data Reset</h3>
+    <p>This will permanently erase all current records and restore default demo data. This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" ng-click="vm.cancelReset()">Cancel</button>
+      <button class="btn btn-danger" ng-click="vm.resetData()">Reset Data</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" ng-class="vm.toast.type" ng-if="vm.toast">{{vm.toast.msg}}</div>

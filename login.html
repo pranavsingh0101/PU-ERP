@@ -1,0 +1,30 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-logo">&#127891;</div>
+    <div class="login-title">Smart College ERP Portal</div>
+    <div class="login-subtitle">Sign in to access your dashboard</div>
+
+    <div class="login-error" ng-if="vm.errorMessage">{{vm.errorMessage}}</div>
+
+    <form name="loginForm" novalidate ng-submit="vm.submit(loginForm)">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" name="username" ng-model="vm.credentials.username" required placeholder="Enter username" autofocus>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" ng-model="vm.credentials.password" required placeholder="Enter password">
+      </div>
+      <button type="submit" class="btn btn-primary" ng-disabled="vm.loading">
+        {{vm.loading ? 'Signing in...' : 'Sign In'}}
+      </button>
+    </form>
+
+    <div class="login-hint">
+      Demo Logins &mdash; click to autofill:<br>
+      <a href="" ng-click="vm.fillDemo('admin')"><strong>Admin</strong></a> &nbsp;|&nbsp;
+      <a href="" ng-click="vm.fillDemo('faculty')"><strong>Faculty</strong></a> &nbsp;|&nbsp;
+      <a href="" ng-click="vm.fillDemo('student')"><strong>Student</strong></a>
+    </div>
+  </div>
+</div>

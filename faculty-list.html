@@ -1,0 +1,66 @@
+<div class="page-header">
+  <div>
+    <h2>Faculty Management</h2>
+    <div class="subtitle">Manage all faculty records</div>
+  </div>
+  <a href="#!/faculty/add" class="btn btn-primary">+ Add Faculty</a>
+</div>
+
+<div class="toolbar card">
+  <input type="text" class="grow" placeholder="Search by name, faculty ID, email..." ng-model="vm.filters.search" ng-change="vm.applyFilters()">
+  <select ng-model="vm.filters.department" ng-change="vm.applyFilters()">
+    <option value="">All Departments</option>
+    <option ng-repeat="d in vm.departments" value="{{d.id}}">{{d.name}}</option>
+  </select>
+  <select ng-model="vm.filters.designation" ng-change="vm.applyFilters()">
+    <option value="">All Designations</option>
+    <option ng-repeat="d in vm.designations" value="{{d}}">{{d}}</option>
+  </select>
+  <button class="btn btn-outline" ng-click="vm.resetFilters()">Reset</button>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Photo</th><th>Faculty ID</th><th>Name</th><th>Department</th><th>Designation</th><th>Email</th><th>Phone</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="f in vm.pagedFaculty()">
+          <td><img class="table-photo" ng-src="{{f.photo || 'assets/default-avatar.svg'}}" onerror="this.onerror=null;this.src='assets/default-avatar.svg';"></td>
+          <td>{{f.facultyId}}</td>
+          <td>{{f.name}}</td>
+          <td>{{vm.deptName(f.department)}}</td>
+          <td>{{f.designation}}</td>
+          <td>{{f.email}}</td>
+          <td>{{f.phone}}</td>
+          <td>
+            <a href="#!/faculty/view/{{f.id}}" class="btn btn-sm btn-outline">View</a>
+            <a href="#!/faculty/edit/{{f.id}}" class="btn btn-sm btn-secondary">Edit</a>
+            <button class="btn btn-sm btn-danger" ng-click="vm.confirmDelete(f)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty-state" ng-if="vm.filtered.length === 0">
+      <div class="icon">&#128269;</div>No faculty found matching your criteria.
+    </div>
+  </div>
+  <div class="pagination" ng-if="vm.filtered.length > 0">
+    <button ng-click="vm.goToPage(vm.currentPage - 1)" ng-disabled="vm.currentPage === 1">Prev</button>
+    <button ng-repeat="p in vm.pageRange()" ng-class="{active: p === vm.currentPage}" ng-click="vm.goToPage(p)">{{p}}</button>
+    <button ng-click="vm.goToPage(vm.currentPage + 1)" ng-disabled="vm.currentPage === vm.totalPages()">Next</button>
+  </div>
+</div>
+
+<div class="modal-overlay" ng-if="vm.deleteTarget">
+  <div class="modal-box">
+    <h3>Confirm Deletion</h3>
+    <p>Are you sure you want to delete <strong>{{vm.deleteTarget.name}}</strong>?</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" ng-click="vm.cancelDelete()">Cancel</button>
+      <button class="btn btn-danger" ng-click="vm.doDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+<div class="toast" ng-class="vm.toast.type" ng-if="vm.toast">{{vm.toast.msg}}</div>

@@ -1,0 +1,78 @@
+<div class="page-header">
+  <div>
+    <h2>Student Management</h2>
+    <div class="subtitle">Manage all student records</div>
+  </div>
+  <a href="#!/students/add" class="btn btn-primary">+ Add Student</a>
+</div>
+
+<div class="toolbar card">
+  <input type="text" class="grow" placeholder="Search by name, enrollment no, roll no..." ng-model="vm.filters.search" ng-change="vm.applyFilters()">
+  <select ng-model="vm.filters.department" ng-change="vm.applyFilters()">
+    <option value="">All Departments</option>
+    <option ng-repeat="d in vm.departments" value="{{d.id}}">{{d.name}}</option>
+  </select>
+  <select ng-model="vm.filters.course" ng-change="vm.applyFilters()">
+    <option value="">All Courses</option>
+    <option ng-repeat="c in vm.courses" value="{{c.id}}">{{c.name}}</option>
+  </select>
+  <select ng-model="vm.filters.semester" ng-change="vm.applyFilters()">
+    <option value="">All Semesters</option>
+    <option ng-repeat="n in [1,2,3,4,5,6,7,8]" value="{{n}}">Semester {{n}}</option>
+  </select>
+  <input type="text" placeholder="Section" style="max-width:100px" ng-model="vm.filters.section" ng-change="vm.applyFilters()">
+  <button class="btn btn-outline" ng-click="vm.resetFilters()">Reset</button>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Photo</th><th>Enrollment No</th><th>Name</th><th>Department</th><th>Course</th>
+          <th>Sem</th><th>Section</th><th>Phone</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="s in vm.pagedStudents()">
+          <td><img class="table-photo" ng-src="{{s.photo || 'assets/default-avatar.svg'}}" onerror="this.onerror=null;this.src='assets/default-avatar.svg';"></td>
+          <td>{{s.enrollmentNo}}</td>
+          <td>{{s.name}}</td>
+          <td>{{vm.deptName(s.department)}}</td>
+          <td>{{vm.courseName(s.course)}}</td>
+          <td>{{s.semester}}</td>
+          <td>{{s.section}}</td>
+          <td>{{s.phone}}</td>
+          <td>
+            <a href="#!/students/view/{{s.id}}" class="btn btn-sm btn-outline">View</a>
+            <a href="#!/students/edit/{{s.id}}" class="btn btn-sm btn-secondary">Edit</a>
+            <button class="btn btn-sm btn-danger" ng-click="vm.confirmDelete(s)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty-state" ng-if="vm.filtered.length === 0">
+      <div class="icon">&#128269;</div>
+      No students found matching your criteria.
+    </div>
+  </div>
+
+  <div class="pagination" ng-if="vm.filtered.length > 0">
+    <button ng-click="vm.goToPage(vm.currentPage - 1)" ng-disabled="vm.currentPage === 1">Prev</button>
+    <button ng-repeat="p in vm.pageRange()" ng-class="{active: p === vm.currentPage}" ng-click="vm.goToPage(p)">{{p}}</button>
+    <button ng-click="vm.goToPage(vm.currentPage + 1)" ng-disabled="vm.currentPage === vm.totalPages()">Next</button>
+  </div>
+</div>
+
+<div class="modal-overlay" ng-if="vm.deleteTarget">
+  <div class="modal-box">
+    <h3>Confirm Deletion</h3>
+    <p>Are you sure you want to delete <strong>{{vm.deleteTarget.name}}</strong>? This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" ng-click="vm.cancelDelete()">Cancel</button>
+      <button class="btn btn-danger" ng-click="vm.doDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" ng-class="vm.toast.type" ng-if="vm.toast">{{vm.toast.msg}}</div>

@@ -1,0 +1,64 @@
+<div class="page-header">
+  <div>
+    <h2>Reports</h2>
+    <div class="subtitle">Institutional analytics and summaries</div>
+  </div>
+  <button class="btn btn-primary" ng-click="vm.printReport()">Print Report</button>
+</div>
+
+<div class="settings-tabs">
+  <div class="settings-tab" ng-class="{active: vm.reportType === 'enrollment'}" ng-click="vm.reportType = 'enrollment'">Enrollment</div>
+  <div class="settings-tab" ng-class="{active: vm.reportType === 'faculty'}" ng-click="vm.reportType = 'faculty'">Faculty Distribution</div>
+  <div class="settings-tab" ng-class="{active: vm.reportType === 'performance'}" ng-click="vm.reportType = 'performance'">Academic Performance</div>
+  <div class="settings-tab" ng-class="{active: vm.reportType === 'attendance'}" ng-click="vm.reportType = 'attendance'">Attendance Summary</div>
+</div>
+
+<div class="card" ng-if="vm.reportType === 'enrollment'">
+  <h3>Student Enrollment by Department</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Department</th><th>Code</th><th>Enrolled Students</th></tr></thead>
+      <tbody><tr ng-repeat="r in vm.enrollmentReport"><td>{{r.name}}</td><td>{{r.code}}</td><td>{{r.count}}</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card" ng-if="vm.reportType === 'faculty'">
+  <h3>Faculty Distribution by Department</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Department</th><th>Code</th><th>Faculty Count</th></tr></thead>
+      <tbody><tr ng-repeat="r in vm.facultyReport"><td>{{r.name}}</td><td>{{r.code}}</td><td>{{r.count}}</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card" ng-if="vm.reportType === 'performance'">
+  <h3>Academic Performance Summary</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Student</th><th>Enrollment No</th><th>Exams Taken</th><th>Average %</th></tr></thead>
+      <tbody>
+        <tr ng-repeat="r in vm.performanceReport">
+          <td>{{r.name}}</td><td>{{r.enrollmentNo}}</td><td>{{r.examCount}}</td>
+          <td><span class="chip" ng-class="{'chip-success': r.avgPercent >= 60, 'chip-warning': r.avgPercent >= 40 && r.avgPercent < 60, 'chip-danger': r.avgPercent < 40}">{{r.avgPercent}}%</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card" ng-if="vm.reportType === 'attendance'">
+  <h3>Attendance Summary</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Student</th><th>Enrollment No</th><th>Days Recorded</th><th>Attendance %</th></tr></thead>
+      <tbody>
+        <tr ng-repeat="r in vm.attendanceReport">
+          <td>{{r.name}}</td><td>{{r.enrollmentNo}}</td><td>{{r.totalDays}}</td>
+          <td><span class="chip" ng-class="{'chip-success': r.percent >= 75, 'chip-warning': r.percent >= 50 && r.percent < 75, 'chip-danger': r.percent < 50}">{{r.percent}}%</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

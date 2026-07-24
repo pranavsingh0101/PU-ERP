@@ -1,0 +1,35 @@
+<div class="page-header">
+  <div>
+    <h2>Student Details</h2>
+    <div class="subtitle">Complete profile information</div>
+  </div>
+  <div>
+    <a href="#!/students/edit/{{vm.student.id}}" class="btn btn-secondary" ng-if="vm.student">Edit</a>
+    <a href="#!/id-card/student/{{vm.student.id}}" class="btn btn-primary" ng-if="vm.student">View ID Card</a>
+    <a href="#!/students" class="btn btn-outline">Back</a>
+  </div>
+</div>
+
+<div ng-if="vm.student">
+  <div class="profile-header">
+    <img class="profile-photo-lg" ng-src="{{vm.student.photo || 'assets/default-avatar.svg'}}" onerror="this.onerror=null;this.src='assets/default-avatar.svg';">
+    <div class="profile-info">
+      <h2>{{vm.student.name}}</h2>
+      <p>{{vm.student.studentId}} &middot; {{vm.student.enrollmentNo}}</p>
+      <p>{{vm.deptName(vm.student.department)}} &middot; {{vm.courseName(vm.student.course)}} &middot; Sem {{vm.student.semester}} &middot; Sec {{vm.student.section}}</p>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-block"><label>Roll Number</label><div class="value">{{vm.student.rollNo}}</div></div>
+    <div class="info-block"><label>Blood Group</label><div class="value">{{vm.student.bloodGroup}}</div></div>
+    <div class="info-block"><label>Date of Birth</label><div class="value">{{vm.student.dob | date:'mediumDate'}}</div></div>
+    <div class="info-block"><label>Email</label><div class="value">{{vm.student.email}}</div></div>
+    <div class="info-block"><label>Phone</label><div class="value">{{vm.student.phone}}</div></div>
+    <div class="info-block"><label>Guardian Name</label><div class="value">{{vm.student.guardianName}}</div></div>
+    <div class="info-block"><label>Guardian Phone</label><div class="value">{{vm.student.guardianPhone}}</div></div>
+    <div class="info-block"><label>Address</label><div class="value">{{vm.student.address}}</div></div>
+  </div>
+</div>
+
+<div class="empty-state" ng-if="!vm.student">Student not found.</div>

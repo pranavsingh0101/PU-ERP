@@ -1,0 +1,108 @@
+<div class="page-header">
+  <div>
+    <h2>{{vm.isEdit ? 'Edit Student' : 'Add New Student'}}</h2>
+    <div class="subtitle">Fill in the details below</div>
+  </div>
+</div>
+
+<div class="card">
+  <form name="studentForm" novalidate ng-submit="vm.saveStudent(studentForm)">
+    <div class="text-center">
+      <img class="photo-upload-preview" ng-src="{{vm.form.photo || 'assets/default-avatar.svg'}}" onerror="this.onerror=null;this.src='assets/default-avatar.svg';"><br>
+      <input type="file" accept="image/*" onchange="angular.element(this).scope().vm.onPhotoSelected(this.files); angular.element(this).scope().$apply();" style="margin-top:10px;">
+    </div>
+
+    <div class="form-section-title">Basic Information</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" name="name" ng-model="vm.form.name" required>
+        <span class="error-text" ng-if="studentForm.name.$invalid && studentForm.name.$touched">Name is required</span>
+      </div>
+      <div class="form-group">
+        <label>Enrollment Number *</label>
+        <input type="text" name="enrollmentNo" ng-model="vm.form.enrollmentNo" required>
+      </div>
+      <div class="form-group">
+        <label>Student ID *</label>
+        <input type="text" name="studentId" ng-model="vm.form.studentId" required>
+      </div>
+      <div class="form-group">
+        <label>Roll Number *</label>
+        <input type="text" name="rollNo" ng-model="vm.form.rollNo" required>
+      </div>
+      <div class="form-group">
+        <label>Date of Birth *</label>
+        <input type="date" name="dob" ng-model="vm.form.dob" required>
+      </div>
+      <div class="form-group">
+        <label>Blood Group *</label>
+        <select name="bloodGroup" ng-model="vm.form.bloodGroup" required>
+          <option value="">Select</option>
+          <option ng-repeat="b in vm.bloodGroups" value="{{b}}">{{b}}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-section-title">Academic Information</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Department *</label>
+        <select name="department" ng-model="vm.form.department" required>
+          <option value="">Select Department</option>
+          <option ng-repeat="d in vm.departments" value="{{d.id}}">{{d.name}}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Course *</label>
+        <select name="course" ng-model="vm.form.course" required>
+          <option value="">Select Course</option>
+          <option ng-repeat="c in vm.courses" value="{{c.id}}">{{c.name}}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Semester *</label>
+        <select name="semester" ng-model="vm.form.semester" required>
+          <option ng-repeat="n in [1,2,3,4,5,6,7,8]" value="{{n}}">Semester {{n}}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Section *</label>
+        <input type="text" name="section" ng-model="vm.form.section" required>
+      </div>
+    </div>
+
+    <div class="form-section-title">Contact Information</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Email *</label>
+        <input type="email" name="email" ng-model="vm.form.email" required>
+        <span class="error-text" ng-if="studentForm.email.$invalid && studentForm.email.$touched">Enter a valid email</span>
+      </div>
+      <div class="form-group">
+        <label>Phone *</label>
+        <input type="tel" name="phone" ng-model="vm.form.phone" required ng-pattern="/^[0-9]{10}$/">
+        <span class="error-text" ng-if="studentForm.phone.$invalid && studentForm.phone.$touched">Enter a valid 10-digit phone</span>
+      </div>
+      <div class="form-group">
+        <label>Guardian Name *</label>
+        <input type="text" name="guardianName" ng-model="vm.form.guardianName" required>
+      </div>
+      <div class="form-group">
+        <label>Guardian Phone *</label>
+        <input type="tel" name="guardianPhone" ng-model="vm.form.guardianPhone" required ng-pattern="/^[0-9]{10}$/">
+      </div>
+      <div class="form-group" style="grid-column: 1 / -1;">
+        <label>Address *</label>
+        <textarea name="address" ng-model="vm.form.address" rows="3" required></textarea>
+      </div>
+    </div>
+
+    <div class="login-error" ng-if="vm.formError">{{vm.formError}}</div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">{{vm.isEdit ? 'Update Student' : 'Save Student'}}</button>
+      <button type="button" class="btn btn-outline" ng-click="vm.cancelForm()">Cancel</button>
+    </div>
+  </form>
+</div>

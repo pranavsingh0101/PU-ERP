@@ -1,0 +1,35 @@
+<div class="page-header">
+  <div>
+    <h2>Faculty ID Card</h2>
+    <div class="subtitle">Virtual identity card</div>
+  </div>
+  <div>
+    <button class="btn btn-primary" ng-click="vm.printCard()" ng-if="vm.faculty">Print / Save</button>
+    <a href="#!/id-cards" class="btn btn-outline">Back</a>
+  </div>
+</div>
+
+<div class="id-card" ng-if="vm.faculty">
+  <div class="id-card-header">
+    <h3>{{vm.settings.collegeName}}</h3>
+    <p>FACULTY IDENTITY CARD</p>
+  </div>
+  <div class="id-card-body">
+    <img class="id-card-photo" ng-src="{{vm.faculty.photo || 'assets/default-avatar.svg'}}" onerror="this.onerror=null;this.src='assets/default-avatar.svg';">
+    <div class="id-card-name">{{vm.faculty.name}}</div>
+    <div class="id-card-role">{{vm.faculty.designation}}</div>
+    <div class="id-card-details">
+      <div><span>Faculty ID</span><span>{{vm.faculty.facultyId}}</span></div>
+      <div><span>Department</span><span>{{vm.deptName(vm.faculty.department)}}</span></div>
+      <div><span>Qualification</span><span>{{vm.faculty.qualification}}</span></div>
+      <div><span>Email</span><span>{{vm.faculty.email}}</span></div>
+      <div><span>Phone</span><span>{{vm.faculty.phone}}</span></div>
+    </div>
+    <div class="id-card-qr">
+      <qr-code data="vm.qrData" size="4"></qr-code>
+    </div>
+  </div>
+  <div class="id-card-footer">Valid for current academic year &middot; Property of {{vm.settings.collegeName}}</div>
+</div>
+
+<div class="empty-state" ng-if="!vm.faculty">Faculty not found.</div>

@@ -1,0 +1,63 @@
+<div class="page-header">
+  <div>
+    <h2>Welcome back, {{vm.user.name}} &#128075;</h2>
+    <div class="subtitle">Here's what's happening at your college today.</div>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon bg1">&#128101;</div>
+    <div><div class="stat-value">{{vm.stats.students}}</div><div class="stat-label">Total Students</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon bg2">&#128100;</div>
+    <div><div class="stat-value">{{vm.stats.faculty}}</div><div class="stat-label">Total Faculty</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon bg3">&#127970;</div>
+    <div><div class="stat-value">{{vm.stats.departments}}</div><div class="stat-label">Departments</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon bg4">&#128218;</div>
+    <div><div class="stat-value">{{vm.stats.courses}}</div><div class="stat-label">Courses Offered</div></div>
+  </div>
+</div>
+
+<div class="dashboard-grid">
+  <div class="card">
+    <h3>Students per Department</h3>
+    <div class="bar-chart">
+      <div class="bar-col" ng-repeat="d in vm.deptChart">
+        <div class="bar" ng-style="{'height': d.pct + '%'}"></div>
+        <div class="bar-label">{{d.label}} ({{d.count}})</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Recent Activities</h3>
+    <div class="activity-list">
+      <div class="activity-item" ng-repeat="a in vm.recentActivities">
+        <div class="activity-dot"></div>
+        <div>
+          <div>{{a.text}}</div>
+          <small class="muted">{{a.date | date:'medium'}}</small>
+        </div>
+      </div>
+      <div class="empty-state" ng-if="vm.recentActivities.length === 0">No recent activity</div>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-top: 20px;">
+  <h3>Latest Notices</h3>
+  <div class="notice-card" ng-repeat="n in vm.notices">
+    <h4>{{n.title}}</h4>
+    <p>{{n.message}}</p>
+    <div class="notice-meta">
+      <span class="chip chip-purple">{{n.category}}</span>
+      <span>{{n.date | date:'mediumDate'}}</span>
+    </div>
+  </div>
+</div> 

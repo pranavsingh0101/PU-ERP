@@ -1,0 +1,39 @@
+<div class="page-header">
+  <div>
+    <h2>Faculty Profile</h2>
+    <div class="subtitle">Professional overview</div>
+  </div>
+  <a href="#!/id-card/faculty/{{vm.faculty.id}}" class="btn btn-primary" ng-if="vm.faculty">View ID Card</a>
+</div>
+
+<div ng-if="vm.faculty">
+  <div class="profile-header">
+    <img class="profile-photo-lg" ng-src="{{vm.faculty.photo || 'assets/default-avatar.svg'}}" onerror="this.onerror=null;this.src='assets/default-avatar.svg';">
+    <div class="profile-info">
+      <h2>{{vm.faculty.name}}</h2>
+      <p>{{vm.faculty.facultyId}} &middot; {{vm.faculty.designation}}</p>
+      <p>{{vm.deptName(vm.faculty.department)}}</p>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-block"><label>Qualification</label><div class="value">{{vm.faculty.qualification}}</div></div>
+    <div class="info-block"><label>Email</label><div class="value">{{vm.faculty.email}}</div></div>
+    <div class="info-block"><label>Phone</label><div class="value">{{vm.faculty.phone}}</div></div>
+    <div class="info-block"><label>Joining Date</label><div class="value">{{vm.faculty.joiningDate | date:'mediumDate'}}</div></div>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h3>Subjects Taught</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Subject</th><th>Code</th><th>Semester</th></tr></thead>
+        <tbody>
+          <tr ng-repeat="s in vm.subjectsTaught"><td>{{s.name}}</td><td>{{s.code}}</td><td>{{s.semester}}</td></tr>
+        </tbody>
+      </table>
+      <div class="empty-state" ng-if="vm.subjectsTaught.length === 0">No subjects assigned.</div>
+    </div>
+  </div>
+</div>
+<div class="empty-state" ng-if="!vm.faculty">Faculty profile not found.</div>

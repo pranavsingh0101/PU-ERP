@@ -1,0 +1,142 @@
+<div class="page-header">
+    <div>
+        <h2>Student Profile</h2>
+        <div class="subtitle">Academic and personal overview</div>
+    </div>
+
+    <a href="#!/id-card/student/{{vm.student.id}}"
+       class="btn btn-primary"
+       ng-if="vm.student">
+        View ID Card
+    </a>
+</div>
+
+<div ng-if="vm.student">
+
+    <div class="profile-header">
+
+        <img class="profile-photo-lg"
+             ng-src="{{vm.student.photo || 'assets/default-avatar.svg'}}"
+             alt="Student Photo"
+             onerror="this.onerror=null;this.src='assets/default-avatar.svg';">
+
+        <div class="profile-info">
+            <h2>{{vm.student.name}}</h2>
+
+            <p>
+                {{vm.student.studentId}}
+                &middot;
+                {{vm.student.enrollmentNo}}
+            </p>
+
+            <p>
+                {{vm.deptName(vm.student.department)}}
+                &middot;
+                {{vm.courseName(vm.student.course)}}
+                &middot;
+                Semester {{vm.student.semester}}
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon bg2">&#9989;</div>
+
+            <div>
+                <div class="stat-value">
+                    {{vm.attendancePercent}}%
+                </div>
+
+                <div class="stat-label">
+                    Overall Attendance
+                </div>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon bg1">&#128221;</div>
+
+            <div>
+                <div class="stat-value">
+                    {{vm.marks.length}}
+                </div>
+
+                <div class="stat-label">
+                    Exam Records
+                </div>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon bg3">&#129514;</div>
+
+            <div>
+                <div class="stat-value">
+                    {{vm.student.bloodGroup}}
+                </div>
+
+                <div class="stat-label">
+                    Blood Group
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Marks Summary</h3>
+
+        <div class="table-wrap">
+
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Exam</th>
+                        <th>Marks</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr ng-repeat="m in vm.marks">
+
+                        <td>{{vm.subjectName(m.subjectId)}}</td>
+
+                        <td>{{m.examType}}</td>
+
+                        <td>
+                            {{m.marksObtained}} /
+                            {{m.totalMarks}}
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <div class="empty-state" ng-if="vm.marks.length==0">
+                No marks recorded yet.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="empty-state" ng-if="!vm.student">
+    Student profile not found.
+</div>

@@ -1,0 +1,69 @@
+<div class="page-header">
+  <div>
+    <h2>Department Management</h2>
+    <div class="subtitle">Manage college departments</div>
+  </div>
+  <button class="btn btn-primary" ng-click="vm.openAdd()">+ Add Department</button>
+</div>
+
+<div class="toolbar card">
+  <input type="text" class="grow" placeholder="Search departments..." ng-model="vm.search">
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card" ng-repeat="d in vm.filtered()">
+    <div class="stat-icon bg1">&#127970;</div>
+    <div style="flex:1">
+      <div class="stat-value" style="font-size:16px;">{{d.name}}</div>
+      <div class="stat-label">{{d.code}} &middot; HOD: {{d.hod}} &middot; Est. {{d.establishedYear}}</div>
+      <div class="stat-label">{{vm.studentCount(d.id)}} Students &middot; {{vm.facultyCount(d.id)}} Faculty</div>
+      <div style="margin-top:8px;">
+        <button class="btn btn-sm btn-secondary" ng-click="vm.openEdit(d)">Edit</button>
+        <button class="btn btn-sm btn-danger" ng-click="vm.confirmDelete(d)">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="empty-state" ng-if="vm.filtered().length === 0">
+  <div class="icon">&#127970;</div>No departments found.
+</div>
+
+<div class="modal-overlay" ng-if="vm.showForm">
+  <div class="modal-box">
+    <h3>{{vm.isEdit ? 'Edit Department' : 'Add Department'}}</h3>
+    <form name="deptForm" novalidate ng-submit="vm.save(deptForm)">
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Department Name *</label>
+        <input type="text" name="name" ng-model="vm.form.name" required>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Department Code *</label>
+        <input type="text" name="code" ng-model="vm.form.code" required>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Head of Department *</label>
+        <input type="text" name="hod" ng-model="vm.form.hod" required>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Established Year *</label>
+        <input type="number" name="establishedYear" ng-model="vm.form.establishedYear" required>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" ng-click="vm.closeForm()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" ng-if="vm.deleteTarget">
+  <div class="modal-box">
+    <h3>Confirm Deletion</h3>
+    <p>Delete department <strong>{{vm.deleteTarget.name}}</strong>?</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" ng-click="vm.cancelDelete()">Cancel</button>
+      <button class="btn btn-danger" ng-click="vm.doDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+<div class="toast" ng-class="vm.toast.type" ng-if="vm.toast">{{vm.toast.msg}}</div>

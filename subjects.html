@@ -1,0 +1,90 @@
+<div class="page-header">
+  <div>
+    <h2>Subject Management</h2>
+    <div class="subtitle">Manage subjects and assign faculty</div>
+  </div>
+  <button class="btn btn-primary" ng-click="vm.openAdd()">+ Add Subject</button>
+</div>
+
+<div class="toolbar card">
+  <input type="text" class="grow" placeholder="Search subjects..." ng-model="vm.search">
+  <select ng-model="vm.filterCourse">
+    <option value="">All Courses</option>
+    <option ng-repeat="c in vm.courses" value="{{c.id}}">{{c.name}}</option>
+  </select>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Subject</th><th>Code</th><th>Course</th><th>Semester</th><th>Credits</th><th>Faculty</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr ng-repeat="s in vm.filtered()">
+          <td>{{s.name}}</td><td>{{s.code}}</td><td>{{vm.courseName(s.course)}}</td>
+          <td>{{s.semester}}</td><td>{{s.credits}}</td><td>{{vm.facultyName(s.facultyId)}}</td>
+          <td>
+            <button class="btn btn-sm btn-secondary" ng-click="vm.openEdit(s)">Edit</button>
+            <button class="btn btn-sm btn-danger" ng-click="vm.confirmDelete(s)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty-state" ng-if="vm.filtered().length === 0">No subjects found.</div>
+  </div>
+</div>
+
+<div class="modal-overlay" ng-if="vm.showForm">
+  <div class="modal-box">
+    <h3>{{vm.isEdit ? 'Edit Subject' : 'Add Subject'}}</h3>
+    <form name="subjectForm" novalidate ng-submit="vm.save(subjectForm)">
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Subject Name *</label>
+        <input type="text" name="name" ng-model="vm.form.name" required>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Subject Code *</label>
+        <input type="text" name="code" ng-model="vm.form.code" required>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Course *</label>
+        <select name="course" ng-model="vm.form.course" required>
+          <option value="">Select Course</option>
+          <option ng-repeat="c in vm.courses" value="{{c.id}}">{{c.name}}</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Semester *</label>
+        <select name="semester" ng-model="vm.form.semester" required>
+          <option ng-repeat="n in [1,2,3,4,5,6,7,8]" value="{{n}}">Semester {{n}}</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Credits *</label>
+        <input type="number" name="credits" ng-model="vm.form.credits" required min="1" max="6">
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Assign Faculty</label>
+        <select ng-model="vm.form.facultyId">
+          <option value="">None</option>
+          <option ng-repeat="f in vm.facultyList" value="{{f.id}}">{{f.name}}</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" ng-click="vm.closeForm()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" ng-if="vm.deleteTarget">
+  <div class="modal-box">
+    <h3>Confirm Deletion</h3>
+    <p>Delete subject <strong>{{vm.deleteTarget.name}}</strong>?</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" ng-click="vm.cancelDelete()">Cancel</button>
+      <button class="btn btn-danger" ng-click="vm.doDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+<div class="toast" ng-class="vm.toast.type" ng-if="vm.toast">{{vm.toast.msg}}</div>

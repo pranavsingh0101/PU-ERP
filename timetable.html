@@ -1,0 +1,79 @@
+<div class="page-header">
+  <div>
+    <h2>Timetable</h2>
+    <div class="subtitle">Weekly class schedule</div>
+  </div>
+</div>
+
+<div class="toolbar card">
+  <select ng-model="vm.selection.course">
+    <option ng-repeat="c in vm.courses" value="{{c.id}}">{{c.name}}</option>
+  </select>
+  <select ng-model="vm.selection.semester">
+    <option ng-repeat="n in [1,2,3,4,5,6,7,8]" value="{{n}}">Semester {{n}}</option>
+  </select>
+  <input type="text" placeholder="Section" style="max-width:100px" ng-model="vm.selection.section">
+</div>
+
+<div class="card timetable-grid">
+  <table class="timetable-table">
+    <thead>
+      <tr>
+        <th>Time / Day</th>
+        <th ng-repeat="d in vm.days">{{d}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr ng-repeat="slot in vm.slots">
+        <td><strong>{{slot}}</strong></td>
+        <td ng-repeat="day in vm.days">
+          <div ng-if="vm.cellFor(day, slot)" class="tt-slot" ng-click="vm.canManage && vm.openEdit(vm.cellFor(day, slot))">
+            <strong>{{vm.subjectName(vm.cellFor(day, slot).subjectId)}}</strong><br>
+            <small>{{vm.cellFor(day, slot).room}}</small>
+          </div>
+          <div ng-if="!vm.cellFor(day, slot)" class="tt-empty">
+            <span ng-if="!vm.canManage">—</span>
+            <button ng-if="vm.canManage" class="btn btn-sm btn-outline" ng-click="vm.openAdd(day, slot)">+ Add</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="modal-overlay" ng-if="vm.showForm">
+  <div class="modal-box">
+    <h3>{{vm.form.id ? 'Edit' : 'Add'}} Timetable Entry</h3>
+    <form name="ttForm" novalidate ng-submit="vm.save(ttForm)">
+      <p class="muted">{{vm.form.day}} &middot; {{vm.form.slot}}</p>
+      <div class="form-group" style="margin: 12px 0;">
+        <label>Subject *</label>
+        <select name="subjectId" ng-model="vm.form.subjectId" required>
+          <option value="">Select Subject</option>
+          <option ng-repeat="s in vm.subjects" value="{{s.id}}">{{s.name}}</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Room *</label>
+        <input type="text" name="room" ng-model="vm.form.room" required>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" ng-if="vm.form.id" ng-click="vm.confirmDelete(vm.form)">Delete</button>
+        <button type="button" class="btn btn-outline" ng-click="vm.closeForm()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" ng-if="vm.deleteTarget">
+  <div class="modal-box">
+    <h3>Confirm Deletion</h3>
+    <p>Remove this timetable entry?</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" ng-click="vm.cancelDelete()">Cancel</button>
+      <button class="btn btn-danger" ng-click="vm.doDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+<div class="toast" ng-class="vm.toast.type" ng-if="vm.toast">{{vm.toast.msg}}</div>

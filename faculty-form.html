@@ -1,0 +1,80 @@
+<div class="page-header">
+  <div>
+    <h2>{{vm.isEdit ? 'Edit Faculty' : 'Add New Faculty'}}</h2>
+    <div class="subtitle">Fill in the details below</div>
+  </div>
+</div>
+
+<div class="card">
+  <form name="facultyForm" novalidate ng-submit="vm.saveFaculty(facultyForm)">
+    <div class="text-center">
+      <img class="photo-upload-preview" ng-src="{{vm.form.photo || 'assets/default-avatar.svg'}}" onerror="this.onerror=null;this.src='assets/default-avatar.svg';"><br>
+      <input type="file" accept="image/*" onchange="angular.element(this).scope().vm.onPhotoSelected(this.files); angular.element(this).scope().$apply();" style="margin-top:10px;">
+    </div>
+
+    <div class="form-section-title">Basic Information</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" name="name" ng-model="vm.form.name" required>
+      </div>
+      <div class="form-group">
+        <label>Faculty ID *</label>
+        <input type="text" name="facultyId" ng-model="vm.form.facultyId" required>
+      </div>
+      <div class="form-group">
+        <label>Gender *</label>
+        <select name="gender" ng-model="vm.form.gender" required>
+          <option value="">Select</option>
+          <option>Male</option><option>Female</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Qualification *</label>
+        <input type="text" name="qualification" ng-model="vm.form.qualification" required>
+      </div>
+      <div class="form-group">
+        <label>Joining Date *</label>
+        <input type="date" name="joiningDate" ng-model="vm.form.joiningDate" required>
+      </div>
+    </div>
+
+    <div class="form-section-title">Department & Designation</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Department *</label>
+        <select name="department" ng-model="vm.form.department" required>
+          <option value="">Select Department</option>
+          <option ng-repeat="d in vm.departments" value="{{d.id}}">{{d.name}}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Designation *</label>
+        <select name="designation" ng-model="vm.form.designation" required>
+          <option value="">Select Designation</option>
+          <option ng-repeat="d in vm.designations" value="{{d}}">{{d}}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-section-title">Contact Information</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Email *</label>
+        <input type="email" name="email" ng-model="vm.form.email" required>
+      </div>
+      <div class="form-group">
+        <label>Phone *</label>
+        <input type="tel" name="phone" ng-model="vm.form.phone" required ng-pattern="/^[0-9]{10}$/">
+        <span class="error-text" ng-if="facultyForm.phone.$invalid && facultyForm.phone.$touched">Enter a valid 10-digit phone</span>
+      </div>
+    </div>
+
+    <div class="login-error" ng-if="vm.formError">{{vm.formError}}</div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">{{vm.isEdit ? 'Update Faculty' : 'Save Faculty'}}</button>
+      <button type="button" class="btn btn-outline" ng-click="vm.cancelForm()">Cancel</button>
+    </div>
+  </form>
+</div>
